@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fitness Plan — Preview</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html,body,#app { height: 100%; }
+      body { background:#0a0a0f; color:#f0f0f0; font-family: 'Barlow', sans-serif; }
+      ::-webkit-scrollbar { width: 4px; }
+      ::-webkit-scrollbar-track { background: #111; }
+      ::-webkit-scrollbar-thumb { background: #333; border-radius: 2px; }
+      .tab-btn { transition: all 0.2s; }
+      .tab-btn:hover { transform: translateY(-1px); }
+      .day-btn { transition: all 0.2s; cursor: pointer; }
+      .day-btn:hover { transform: scale(1.05); }
+      .ex-row:hover { background: rgba(255,255,255,0.04) !important; }
+      .container { max-width: 900px; margin: 0 auto; padding-bottom: 40px; }
+      .card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px; }
+      button.reset { background: transparent; border: none; color: inherit; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div style="padding:48px 24px 36px; text-align:center; border-bottom:1px solid #1e1e2e; position:relative; overflow:hidden;">
+        <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 0%, rgba(168,85,247,0.15) 0%, transparent 70%);pointer-events:none"></div>
+        <div style="font-size:13px;letter-spacing:0.25em;color:#a855f7;font-weight:600;margin-bottom:12px;text-transform:uppercase;font-family:Barlow, sans-serif;">JD'S PERSONALIZED PLAN</div>
+        <h1 style="font-size:clamp(36px,8vw,72px);font-weight:900;letter-spacing:-0.02em;line-height:1;font-family:Barlow Condensed, sans-serif;text-transform:uppercase;">
+          SHRED & BUILD<br>
+          <span style="background:linear-gradient(90deg,#a855f7,#3b82f6,#4ecdc4);-webkit-background-clip:text;-webkit-text-fill-color:transparent">TRANSFORMATION</span>
+        </h1>
+        <p style="margin-top:16px;color:#888;font-family:Barlow, sans-serif;font-size:15px;max-width:480px;margin:16px auto 0;">6-day program · Home + Gym compatible · Fat loss + Muscle gain · Full nutrition guide</p>
+        <div style="display:flex;gap:12px;justify-content:center;margin-top:28px;flex-wrap:wrap">
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:10px 18px;backdrop-filter:blur(10px)">
+            <div style="font-size:20px;font-weight:800;color:#fff">~2,300</div>
+            <div style="font-size:11px;color:#666;letter-spacing:0.1em;font-family:Barlow Condensed, sans-serif">DAILY CALORIES</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:10px 18px;backdrop-filter:blur(10px)">
+            <div style="font-size:20px;font-weight:800;color:#fff">130–150g</div>
+            <div style="font-size:11px;color:#666;letter-spacing:0.1em;font-family:Barlow Condensed, sans-serif">PROTEIN GOAL</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:10px 18px;backdrop-filter:blur(10px)">
+            <div style="font-size:20px;font-weight:800;color:#fff">🏃 +Jog</div>
+            <div style="font-size:11px;color:#666;letter-spacing:0.1em;font-family:Barlow Condensed, sans-serif">POST-WORKOUT CARDIO</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container" style="padding:20px 16px 40px">
+        <div style="display:flex;gap:4px;padding:16px 16px 0;border-bottom:1px solid #1e1e2e;overflow-x:auto;margin-bottom:12px">
+          <button class="tab-btn reset" data-tab="workout" style="padding:10px 18px;border-radius:10px 10px 0 0;font-family:Barlow Condensed;font-weight:700;">💪 Workout Plan</button>
+          <button class="tab-btn reset" data-tab="cardio" style="padding:10px 18px;border-radius:10px 10px 0 0;font-family:Barlow Condensed;font-weight:700;">🏃 Jogging Guide</button>
+          <button class="tab-btn reset" data-tab="diet" style="padding:10px 18px;border-radius:10px 10px 0 0;font-family:Barlow Condensed;font-weight:700;">🍽️ Meal Plan</button>
+          <button class="tab-btn reset" data-tab="supps" style="padding:10px 18px;border-radius:10px 10px 0 0;font-family:Barlow Condensed;font-weight:700;">⚡ Supplements</button>
+          <button class="tab-btn reset" data-tab="tips" style="padding:10px 18px;border-radius:10px 10px 0 0;font-family:Barlow Condensed;font-weight:700;">📋 Key Tips</button>
+        </div>
+
+        <div id="content"></div>
+      </div>
+    </div>
+
+    <script>
+      const days = [
+        {
+          day: 'MONDAY', label: 'Push Day', color: '#ff6b35', emoji: '💪',
+          focus: 'Chest · Shoulders · Triceps',
+          cardio: '20–25 mins jog after workout (steady pace)',
+          exercises: [
+            { name: 'Push-ups (warm-up)', sets: 2, reps: '15', rest: '45s', note: 'Full range, chest to floor' },
+            { name: 'Dumbbell Chest Press', sets: 4, reps: '10–12', rest: '90s', note: 'Flat on bed/bench or floor' },
+            { name: 'Dumbbell Shoulder Press', sets: 3, reps: '10–12', rest: '90s', note: 'Seated or standing' },
+            { name: 'Dumbbell Lateral Raises', sets: 3, reps: '12–15', rest: '60s', note: 'Raise to shoulder height, slight bend in elbow' },
+            { name: 'Dumbbell Chest Flyes', sets: 3, reps: '12', rest: '75s', note: 'Wide arc, feel the chest stretch' },
+            { name: 'Tricep Dips (chair/bench)', sets: 3, reps: '12–15', rest: '60s', note: 'Keep elbows close to body' },
+            { name: 'Overhead Tricep Extension', sets: 3, reps: '12', rest: '60s', note: 'One dumbbell, both hands, lower behind head' },
+          ]
+        },
+        {
+          day: 'TUESDAY', label: 'Pull Day', color: '#4ecdc4', emoji: '🏋️',
+          focus: 'Back · Biceps · Rear Delts',
+          cardio: '20 mins jog after workout (moderate pace)',
+          exercises: [
+            { name: 'Band Pull-aparts (warm-up)', sets: 2, reps: '20', rest: '30s', note: 'Or arm circles if no band' },
+            { name: 'Pull-ups / Chin-ups', sets: 4, reps: 'Max reps', rest: '2min', note: 'Chin-ups = more bicep, pull-ups = more back' },
+            { name: 'Dumbbell Bent-over Row', sets: 4, reps: '10–12', rest: '90s', note: 'Keep back straight, pull to hip' },
+            { name: 'Dumbbell Shrugs', sets: 3, reps: '15', rest: '60s', note: 'Trap builder, hold at top 1 second' },
+            { name: 'Dumbbell Bicep Curls', sets: 3, reps: '12', rest: '60s', note: 'Slow on the way down (3 seconds)' },
+            { name: 'Hammer Curls', sets: 3, reps: '12', rest: '60s', note: 'Palms facing inward, hits brachialis' },
+            { name: 'Rear Delt Flyes', sets: 3, reps: '15', rest: '60s', note: 'Bent over 90°, raise arms to sides' },
+          ]
+        },
+        {
+          day: 'WEDNESDAY', label: 'Legs + Core', color: '#a855f7', emoji: '🦵',
+          focus: 'Quads · Glutes · Hamstrings · Abs',
+          cardio: '20 mins jog after workout (easy pace, legs na sore)',
+          exercises: [
+            { name: 'Bodyweight Squat (warm-up)', sets: 2, reps: '20', rest: '45s', note: 'Get the blood flowing' },
+            { name: 'Dumbbell Goblet Squat', sets: 4, reps: '12', rest: '90s', note: 'Hold one heavy dumbbell at chest' },
+            { name: 'Dumbbell Lunges', sets: 3, reps: '10 each leg', rest: '90s', note: 'Step forward, knee near floor' },
+            { name: 'Romanian Deadlift (RDL)', sets: 3, reps: '12', rest: '90s', note: 'Hinge at hips, feel hamstring stretch' },
+            { name: 'Glute Bridges', sets: 3, reps: '15', rest: '60s', note: 'Add dumbbell on hips for extra resistance' },
+            { name: 'Calf Raises', sets: 3, reps: '20', rest: '45s', note: 'Edge of step for full range' },
+            { name: 'Plank', sets: 3, reps: '45–60s', rest: '45s', note: 'Straight line from head to heels' },
+            { name: 'Bicycle Crunches', sets: 3, reps: '20', rest: '45s', note: 'Slow and controlled, feel the obliques' },
+          ]
+        },
+        {
+          day: 'THURSDAY', label: 'Cardio + HIIT', color: '#f59e0b', emoji: '🏃',
+          focus: 'Full HIIT Jogging · Fat Burn Day',
+          cardio: 'FULL HIIT SESSION — main workout ngayong araw',
+          exercises: [
+            { name: 'Warm-up Walk', sets: 1, reps: '5 mins', rest: '—', note: 'Easy pace, loosen up' },
+            { name: 'HIIT: 30s Sprint / 90s Walk', sets: 8, reps: 'Rounds', rest: 'Built-in', note: 'Total ~20 mins. Maximum fat burn' },
+            { name: 'Steady Jog (optional add-on)', sets: 1, reps: '10–15 mins', rest: '—', note: 'Kung kaya pa, jogging pace lang' },
+            { name: 'Cool-down Walk', sets: 1, reps: '5 mins', rest: '—', note: 'Let heart rate come down slowly' },
+            { name: 'Full-body Stretch', sets: 1, reps: '10 mins', rest: '—', note: 'Quads, hamstrings, hip flexors, calves' },
+          ],
+          note: 'Pure cardio day ito. Workout muna, jogging after. OR: 30–40 mins steady jog kung hindi kaya ang HIIT agad.'
+        },
+        {
+          day: 'FRIDAY', label: 'Push Day 2', color: '#ef4444', emoji: '🔥',
+          focus: 'Chest · Shoulders · Triceps (Volume)',
+          cardio: '20–25 mins jog after workout',
+          exercises: [
+            { name: 'Incline Push-ups', sets: 3, reps: '15', rest: '60s', note: 'Hands elevated, upper chest focus' },
+            { name: 'Dumbbell Incline Press', sets: 4, reps: '10–12', rest: '90s', note: 'Prop up on pillows/backpack for incline' },
+            { name: 'Arnold Press', sets: 3, reps: '10', rest: '90s', note: 'Rotate palms as you press — hits all 3 delt heads' },
+            { name: 'Dumbbell Lateral Raises', sets: 4, reps: '15', rest: '60s', note: 'More volume this week vs Monday' },
+            { name: 'Diamond Push-ups', sets: 3, reps: '12', rest: '60s', note: 'Hands close together, brutal tricep burner' },
+            { name: 'Tricep Kickbacks', sets: 3, reps: '15', rest: '60s', note: 'Hinge at hips, extend arm fully back' },
+            { name: 'Front Raises', sets: 3, reps: '12', rest: '60s', note: 'Anterior delt, raise to eye level' },
+          ]
+        },
+        {
+          day: 'SATURDAY', label: 'Pull Day 2', color: '#10b981', emoji: '💎',
+          focus: 'Back · Biceps (Heavy + Volume)',
+          cardio: '20 mins jog after workout',
+          exercises: [
+            { name: 'Weighted Pull-ups', sets: 3, reps: '6–8', rest: '2min', note: 'Hold dumbbell between feet if kaya' },
+            { name: 'Dumbbell Bent-over Row', sets: 4, reps: '8–10', rest: '90s', note: 'Heavier than Tuesday — progressive overload' },
+            { name: 'Single-arm Dumbbell Row', sets: 3, reps: '10 each', rest: '75s', note: 'Brace on bench/bed, full range of motion' },
+            { name: 'Dumbbell Shrugs', sets: 3, reps: '15', rest: '60s', note: 'Slow, controlled squeeze at top' },
+            { name: 'Concentration Curls', sets: 3, reps: '12 each', rest: '60s', note: 'Elbow on thigh, full contraction at top' },
+            { name: 'Reverse Curls', sets: 3, reps: '12', rest: '60s', note: 'Palms down — hits forearms and brachialis' },
+            { name: 'Face Pulls (with band or rope)', sets: 3, reps: '15', rest: '60s', note: 'Pull to forehead level, great for rear delts + rotator cuff' },
+          ]
+        },
+        {
+          day: 'SUNDAY', label: 'Rest & Recover', color: '#6b7280', emoji: '😴',
+          focus: 'Sleep · Light Walk · Meal Prep',
+          cardio: 'Easy 20 min walk lang — no running',
+          exercises: [
+            { name: 'Light 20-min Walk', sets: 1, reps: 'Optional', rest: '—', note: 'Active recovery, hindi complete rest' },
+            { name: 'Full-body Stretch / Yoga', sets: 1, reps: '15–20 mins', rest: '—', note: 'Hip flexors, chest opener, hamstrings, shoulders' },
+            { name: 'Foam Roll / Massage', sets: 1, reps: '10 mins', rest: '—', note: 'Roll out sore muscles — back, quads, calves' },
+          ],
+          note: "REST IS GROWTH. Muscles don't grow during workout — they grow during sleep. Sleep 7–8 hours EVERY NIGHT."
+        },
+      ];
+
+      const meals = [
+        { time: '6:30 AM', label: 'Wake-up', icon: '☀️', items: ['1 glass tubig (250ml)', '5g Creatine (mix sa tubig)'], calories: '~5 kcal', tip: 'Creatine works best taken consistently — every day, kahit rest day.' },
+        { time: '7:00 AM', label: 'Pre-Workout Breakfast', icon: '🍳', items: ['3 whole eggs (scrambled/boiled)', '1 cup cooked rice (180g)', '1 tbsp olive oil or butter for cooking', '1 banana (pre-workout energy)'], calories: '~600–650 kcal', tip: 'Huwag alisin ang kanin — energy mo yan. Kumain 30–45 mins bago mag-workout.' },
+        { time: '10:00 AM', label: 'Post-Workout Meal', icon: '💪', items: ['1 scoop whey protein (mix sa tubig or gatas)', '1 cup rice', '150g chicken breast or canned tuna', '1 cup gulay (sitaw, kangkong, broccoli)'], calories: '~550–600 kcal', tip: 'Kumain within 30 mins pagkatapos ng workout. Critical window para sa muscle repair.' },
+        { time: '1:00 PM', label: 'Lunch', icon: '🍚', items: ['1.5 cups rice', '200g pork or beef or isda', 'Luto na gulay (pinakbet, ginisa, etc.)', '1 glass tubig'], calories: '~650–700 kcal', tip: 'Pwede ring 2 cups rice kung malakas ka mag-workout. Adjust based sa gutom mo.' },
+        { time: '4:00 PM', label: 'Merienda / Snack', icon: '🥜', items: ['3–4 boiled eggs o 1 scoop whey', 'Handful ng mani (unsalted)', 'Apple o banana'], calories: '~250–300 kcal', tip: 'Protein-heavy snack para hindi ka mag-crave ng junk pagdating ng gabi.' },
+        { time: '7:30 PM', label: 'Dinner', icon: '🌙', items: ['1 cup rice (less than lunch)', '150–200g protein (isda, manok, tofu)', 'Gulay nang gulay — pampuno', '1 glass tubig'], calories: '~500–550 kcal', tip: 'Bawasan ng kaunti ang carbs sa dinner kasi mas hindi ka na active. Protein naman, panatilihin.' },
+        { time: '9:30 PM', label: 'Before Bed', icon: '🌛', items: ['1 glass gatas (250ml) o 1 scoop casein protein kung meron', '5–10g peanut butter (optional)'], calories: '~150–200 kcal', tip: 'Ang gatas ay may casein protein — nagdi-digest slowly habang natutulog ka. Tumutulong sa muscle recovery overnight.' },
+      ];
+
+      const supplements = [
+        { name: 'Whey Protein', when: 'Post-workout + Morning snack', dose: '1 scoop (25g protein) × 2/day', why: 'Hindi ka makakakain ng sapat na protein sa pagkain lang. Whey fills the gap fast — especially post-workout.', color: '#3b82f6' },
+        { name: 'Creatine Monohydrate', when: 'Morning (every day, kahit rest day)', dose: '5g per day', why: 'Pinaka-researched na supplement. Nagpapalakas, nagpapabilis ng recovery, at nagdadagdag ng lean muscle over time.', color: '#10b981' },
+      ];
+
+      const tips = [
+        { icon: '🏃', title: 'Workout muna, jogging after', body: 'Palaging gawin muna ang weights/resistance training bago tumakbo. Mas maraming muscle ang mago-grow at mas maraming taba ang masusunog ng ganito ang order.' },
+        { icon: '📈', title: 'Progressive Overload is the law', body: 'Every week, dagdag ng 1–2 reps o kaunting bigat. Ito ang pinaka-important na prinsipyo ng muscle growth. Kung hindi dumadagdag ang challenge, hindi rin lalaki ang katawan mo.' },
+        { icon: '😴', title: 'Sleep is mandatory', body: '7–8 hours every night. Kung kulang ang tulog, tataas ang cortisol (stress hormone) at hindi maayos ang muscle repair. Ang gym lang ay 30% — tulog at pagkain ang 70%.' },
+        { icon: '💧', title: 'Tubig — 3–4 liters per day', body: 'Lalo na pag may jogging. Ang dehydration ay nagpapababa ng performance, nagpapabagal ng metabolism, at nagpapalaki ng kutob na gutom (thirst vs hunger confusion).' },
+        { icon: '🍽️', title: 'Hindi pang-diet, pang-lifestyle', body: 'Huwag mag-starve. Ang calorie deficit (kumakain ng kaunti kaysa sa sinusunog) ay sapat na para pumayat. Target: ~300–500 calorie deficit per day lang, hindi malaki para hindi mawala ang muscle.' },
+        { icon: '⚖️', title: 'Timbang hindi lang sukatan ng tagumpay', body: 'Minsan tumataas ang timbang kahit pumapayat ka kasi nagdadagdag ng muscle. Mas mabuting sukatin ang waist o kunan ng litrato tuwing 2 linggo para makita ang tunay na progress.' },
+        { icon: '🔥', title: 'HIIT vs Steady Jog — alin mas mabuti?', body: 'HIIT (sprint + walk intervals) ay mas maraming taba ang nasusunog sa mas maikling oras. Steady jog naman ay mas madali sa joints at pwede gawing mas matagal. Pinakamabuti: gawin pareho — HIIT twice a week, steady jog sa iba pang araw.' },
+        { icon: '📅', title: 'Consistency beats intensity', body: '3 months ng consistent workout > 1 month ng brutal workout tapos tigil. Huwag magpressure na maging perfect — missed day? Resume agad kinabukasan. Hindi nawawala ang progress sa isang araw.' },
+      ];
+
+      const cardioGuide = [
+        { week: 'Week 1–2', label: 'Beginner Phase', color: '#4ecdc4', schedule: 'Mon, Tue, Wed, Fri, Sat', duration: '15–20 mins', type: 'Steady jog / brisk walk', intensity: 'Low–Medium', note: 'Huwag magmadali. Ang layunin dito ay i-establish ang habit at i-condition ang legs. Kung hindi kaya jogging, maglakad ng mabilis — okay din yan.' },
+        { week: 'Week 3–4', label: 'Building Phase', color: '#f59e0b', schedule: 'Mon, Tue, Wed, Fri, Sat', duration: '25–30 mins', type: 'Steady jog + 2x HIIT (Thu)', intensity: 'Medium', note: 'Dagdag ng 5 mins bawat linggo. Sa Thursday, subukan na ang HIIT: 30s sprint, 90s walk, 6–8 rounds.' },
+        { week: 'Week 5–8', label: 'Fat Burn Phase', color: '#ef4444', schedule: 'Mon, Tue, Wed, Thu, Fri, Sat', duration: '30–40 mins', type: 'Steady jog + 2–3x HIIT', intensity: 'Medium–High', note: 'Dito na talaga magsisimulang mabilis ang fat loss. HIIT sa Thursday (at pwede ring Saturday). Steady jog sa iba. Huwag kalimutan ang warm-up at cool-down.' },
+        { week: 'Week 9+', label: 'Maintenance / Level Up', color: '#a855f7', schedule: '6 days', duration: '30–45 mins', type: 'Mix of HIIT + Steady + Incline', intensity: 'High', note: 'Dagdag na ng incline jogging (bukid, stairs, treadmill incline) o longer HIIT rounds. Ito ang level kung saan sineseryoso mo na ang transformation.' },
+      ];
+
+      let activeTab = 'workout';
+      let activeDay = 0;
+
+      function render() {
+        const el = document.getElementById('content');
+        if (activeTab === 'workout') el.innerHTML = renderWorkout();
+        else if (activeTab === 'cardio') el.innerHTML = renderCardio();
+        else if (activeTab === 'diet') el.innerHTML = renderDiet();
+        else if (activeTab === 'supps') el.innerHTML = renderSupps();
+        else if (activeTab === 'tips') el.innerHTML = renderTips();
+        attachListeners();
+      }
+
+      function renderWorkout(){
+        const selected = days[activeDay];
+        return `
+          <div>
+            <div style="display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px;">${days.map((d,i)=>`
+              <button class='day-btn reset' data-day='${i}' style="background:${activeDay===i?d.color:'rgba(255,255,255,0.06)'};border:2px solid ${activeDay===i?d.color:'transparent'};border-radius:12px;padding:12px 14px;min-width:90px;text-align:center;color:#fff;">
+                <div style='font-size:20px'>${d.emoji}</div>
+                <div style='font-size:12px;font-weight:800;margin-top:4px'>${d.day.slice(0,3)}</div>
+                <div style='font-size:10px;color:${activeDay===i?'rgba(255,255,255,0.85)':'#555'};margin-top:2px'>${d.label}</div>
+              </button>`).join('')}</div>
+
+            <div style="background:rgba(255,255,255,0.04);border-radius:20px;overflow:hidden;border:1px solid ${selected.color}44">
+              <div style="background:linear-gradient(135deg, ${selected.color}33, ${selected.color}11);padding:20px 24px;border-bottom:1px solid ${selected.color}33">
+                <div style="display:flex;gap:12px;align-items:center">
+                  <span style='font-size:36px'>${selected.emoji}</span>
+                  <div>
+                    <div style='font-size:28px;font-weight:900;color:${selected.color};font-family:Barlow Condensed'>${selected.day}</div>
+                    <div style='font-size:16px;font-weight:700;color:#fff'>${selected.label}</div>
+                    <div style='font-size:13px;color:#888'>${selected.focus}</div>
+                  </div>
+                </div>
+                <div style="margin-top:12px;background:rgba(248,196,57,0.1);border:1px solid rgba(248,196,57,0.2);border-radius:10px;padding:10px 14px;font-size:13px;color:#f8c439;display:flex;gap:8px;align-items:center">
+                  <span>🏃</span><span><strong>Cardio after:</strong> ${selected.cardio}</span>
+                </div>
+                ${selected.note?`<div style="margin-top:8px;background:rgba(255,255,255,0.07);border-radius:10px;padding:10px 14px;font-size:13px;color:#ccc;font-style:italic">💡 ${selected.note}</div>`:''}
+              </div>
+              <div style='overflow-x:auto'>
+                <table style='width:100%;border-collapse:collapse'>
+                  <thead><tr style='border-bottom:1px solid #1e1e2e'>${['Exercise','Sets','Reps','Rest','Notes'].map(h=>`<th style='padding:12px 16px;text-align:left;font-size:11px;color:#555;font-family:Barlow Condensed;font-weight:700'>${h.toUpperCase()}</th>`).join('')}</tr></thead>
+                  <tbody>${selected.exercises.map((ex,i)=>`<tr class='ex-row' style='border-bottom:1px solid #1a1a2e;background:${i%2===0?'transparent':'rgba(255,255,255,0.015)'}'>
+                    <td style='padding:14px 16px;font-family:Barlow Condensed;font-weight:700;font-size:16px;color:#f0f0f0'>${ex.name}</td>
+                    <td style='padding:14px 16px'><span style='background:${selected.color}33;color:${selected.color};border-radius:8px;padding:4px 10px;font-size:14px;font-weight:800'>${ex.sets}</span></td>
+                    <td style='padding:14px 16px;font-size:14px;font-weight:700;color:#fff'>${ex.reps}</td>
+                    <td style='padding:14px 16px;font-size:13px;color:#888'>${ex.rest}</td>
+                    <td style='padding:14px 16px;font-size:13px;color:#aaa;max-width:200px'>${ex.note||''}</td>
+                  </tr>`).join('')}</tbody>
+                </table>
+              </div>
+              <div style='padding:16px 24px;background:rgba(168,85,247,0.08);border-top:1px solid #1e1e2e'>
+                <span style='font-size:13px;color:#a855f7;font-weight:600'>📈 Progressive Overload: </span>
+                <span style='font-size:13px;color:#888'>Every week, try to add 1–2 reps OR add a little weight. Ito ang secret ng muscle growth.</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderCardio(){
+        return `
+          <div>
+            <div class='card' style='margin-bottom:20px;padding:20px 24px'>
+              <div style='font-family:Barlow Condensed;font-size:22px;font-weight:900;color:#fff;margin-bottom:8px'>🏃 JOGGING + WORKOUT SABAY — PAANO?</div>
+              <div style='font-size:15px;color:#ccc;line-height:1.6;margin-bottom:16px'>
+                Oo, <strong style='color:#f8c439'>pwede sabay</strong> ang workout at jogging — ito nga ang pinaka-epektibong combo para pumayat habang nagbi-build ng muscle. Ang susi lang: <strong style='color:#4ecdc4'>weights/resistance muna, jogging after.</strong>
+              </div>
+              <div style='display:flex;gap:12px;flex-wrap:wrap'>
+                <div style='background:rgba(78,205,196,0.1);border:1px solid rgba(78,205,196,0.3);border-radius:12px;padding:14px 18px;flex:1;min-width:200px'>
+                  <div style='font-weight:800;color:#4ecdc4;font-family:Barlow Condensed;font-size:16px;margin-bottom:6px'>✅ BAKIT WEIGHTS MUNA?</div>
+                  <div style='font-size:13px;color:#aaa;line-height:1.5'>Ang muscle building ay nangangailangan ng full energy. Pag nag-jog ka muna, depleted na ang glycogen mo, hindi na effective ang workout mo. Weights muna = better gains.</div>
+                </div>
+                <div style='background:rgba(248,196,57,0.1);border:1px solid rgba(248,196,57,0.3);border-radius:12px;padding:14px 18px;flex:1;min-width:200px'>
+                  <div style='font-weight:800;color:#f8c439;font-family:Barlow Condensed;font-size:16px;margin-bottom:6px'>🔥 BAKIT JOGGING AFTER?</div>
+                  <div style='font-size:13px;color:#aaa;line-height:1.5'>Pagkatapos ng workout, depleted na ang glycogen stores mo. Ang katawan mo ay mag-a-access ng stored fat para sa energy habang tumatakbo ka. = MORE FAT BURNED.</div>
+                </div>
+              </div>
+            </div>
+
+            <div style='margin-bottom:16px;font-family:Barlow Condensed;font-size:20px;font-weight:800;color:#fff'>📅 8-WEEK JOGGING PROGRESSION</div>
+            ${cardioGuide.map(g=>`
+              <div class='card' style='margin-bottom:12px;padding:0;overflow:hidden;border:1px solid ${g.color}33'>
+                <div style='background:linear-gradient(135deg,${g.color}33,${g.color}11);padding:16px 20px;border-bottom:1px solid ${g.color}22'>
+                  <div style='display:flex;align-items:baseline;gap:12px;flex-wrap:wrap'>
+                    <span style='font-family:Barlow Condensed;font-size:22px;font-weight:900;color:${g.color}'>${g.week}</span>
+                    <span style='font-size:14px;font-weight:700;color:#fff'>${g.label}</span>
+                    <span style='font-size:12px;color:#666;margin-left:auto'>Intensity: ${g.intensity}</span>
+                  </div>
+                  <div style='display:flex;gap:16px;margin-top:10px;flex-wrap:wrap'>
+                    <div style='font-size:13px;color:#aaa'>📅 <span style='color:#fff'>${g.schedule}</span></div>
+                    <div style='font-size:13px;color:#aaa'>⏱️ <span style='color:#fff'>${g.duration}</span></div>
+                    <div style='font-size:13px;color:#aaa'>🏃 <span style='color:#fff'>${g.type}</span></div>
+                  </div>
+                </div>
+                <div style='padding:12px 20px;font-size:13px;color:#999;line-height:1.5;font-style:italic'>💡 ${g.note}</div>
+              </div>
+            `).join('')}
+
+            <div class='card' style='margin-top:20px;padding:20px 24px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2)'>
+              <div style='font-family:Barlow Condensed;font-size:18px;font-weight:800;color:#ef4444;margin-bottom:12px'>⚡ HIIT vs STEADY JOG — ALIN PIPILIIN MO?</div>
+              <div style='display:flex;gap:12px;flex-wrap:wrap'>
+                <div style='flex:1;min-width:200px'>
+                  <div style='font-weight:700;color:#f59e0b;margin-bottom:6px;font-family:Barlow Condensed'>HIIT (30s sprint / 90s walk)</div>
+                  <ul style='list-style:none;padding:0'>
+                    ${['More fat burned in less time','Boosts metabolism hours after workout','Harder, needs more recovery','Best: Tue, Thu'].map(i=>`<li style='font-size:13px;color:#aaa;padding:3px 0;display:flex;gap:6px'><span style='color:#f59e0b'>▸</span>${i}</li>`).join('')}
+                  </ul>
+                </div>
+                <div style='flex:1;min-width:200px'>
+                  <div style='font-weight:700;color:#4ecdc4;margin-bottom:6px;font-family:Barlow Condensed'>STEADY JOG (consistent pace)</div>
+                  <ul style='list-style:none;padding:0'>
+                    ${['Easier sa joints, pwede mas matagal','Great for heart health','Lower intensity, less recovery needed','Best: Mon, Wed, Fri, Sat'].map(i=>`<li style='font-size:13px;color:#aaa;padding:3px 0;display:flex;gap:6px'><span style='color:#4ecdc4'>▸</span>${i}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+              <div style='margin-top:14px;background:rgba(255,255,255,0.06);border-radius:10px;padding:12px 16px;font-size:13px;color:#ccc'>
+                🏆 <strong>Pinakamabuti:</strong> Gawin ang <strong>HIIT sa Thursday</strong> (dedicated cardio day), at <strong>steady jog sa ibang araw</strong> pagkatapos ng workout. Hindi kailangang pumili — gawin ang dalawa!
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderDiet(){
+        return `
+          <div>
+            <div class='card' style='margin-bottom:16px'>
+              <div style='font-family:Barlow Condensed;font-size:18px;font-weight:800;color:#fff;margin-bottom:8px'>YOUR DAILY CALORIE TARGET: ~2,200–2,400 kcal</div>
+              <div style='font-size:13px;color:#888;margin-bottom:12px'>Para pumayat at mag-build ng muscle sabay, kailangan ng slight calorie deficit (~300–500 kcal below maintenance). Hindi zero carbs, hindi pag-gutom — tamang pagkain lang.</div>
+              <div style='display:flex;gap:16px;flex-wrap:wrap'>
+                ${[{macro:'Protein',amount:'130–150g',color:'#3b82f6'},{macro:'Carbs',amount:'250–280g',color:'#f59e0b'},{macro:'Fats',amount:'55–65g',color:'#10b981'}].map(m=>`<div style='background:${m.color}22;border:1px solid ${m.color}44;border-radius:12px;padding:10px 16px;min-width:120px'><div style='font-size:22px;font-weight:900;color:${m.color};font-family:Barlow Condensed'>${m.amount}</div><div style='font-size:12px;color:#999'>${m.macro}</div></div>`).join('')}
+              </div>
+            </div>
+            ${meals.map(meal=>`<div class='card' style='margin-bottom:12px;overflow:hidden'><div style='display:flex;gap:12px;padding:16px 20px;align-items:flex-start'><div style='font-size:28px'>${meal.icon}</div><div style='flex:1'><div style='display:flex;align-items:baseline;gap:10px;flex-wrap:wrap'><span style='font-family:Barlow Condensed;font-weight:700;font-size:13px;color:#a855f7'>${meal.time}</span><span style='font-family:Barlow Condensed;font-weight:800;font-size:18px;color:#fff'>${meal.label}</span><span style='font-size:12px;color:#555;margin-left:auto'>${meal.calories}</span></div><ul style='margin-top:8px;list-style:none;padding-left:0'>${meal.items.map(it=>`<li style='font-size:14px;color:#ccc;padding:3px 0;display:flex;gap:8px;align-items:flex-start'><span style='color:#a855f7;flex-shrink:0'>▸</span>${it}</li>`).join('')}</ul><div style='margin-top:10px;background:rgba(255,255,255,0.05);border-radius:8px;padding:8px 12px;font-size:12px;color:#888;font-style:italic'>💡 ${meal.tip}</div></div></div></div>`).join('')}
+          </div>
+        `;
+      }
+
+      function renderSupps(){
+        return `
+          <div style='display:flex;flex-direction:column;gap:16px'>
+            <div style='font-family:Barlow Condensed;font-size:22px;font-weight:800;color:#fff'>2 SUPPLEMENTS LANG KAILANGAN MO</div>
+            <div style='font-size:13px;color:#888'>Maraming supplements sa market pero ito lang ang may pinakamatibay na scientific backing. Huwag mag-aksaya ng pera sa iba.</div>
+            ${supplements.map(s=>`<div class='card' style='border-radius:20px;padding:20px 24px;border:1px solid ${s.color}44'><div style='display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px'><div style='font-family:Barlow Condensed;font-size:26px;font-weight:900;color:${s.color}'>${s.name}</div><div style='background:${s.color}22;color:${s.color};border-radius:8px;padding:4px 12px;font-size:13px;font-weight:700'>${s.dose}</div></div><div style='font-size:13px;color:#888;margin-top:6px'>⏰ ${s.when}</div><div style='font-size:14px;color:#ccc;margin-top:12px'>✅ ${s.why}</div></div>`).join('')}
+          </div>
+        `;
+      }
+
+      function renderTips(){
+        return `
+          <div style='display:flex;flex-direction:column;gap:12px'>
+            ${tips.map(t=>`<div class='card' style='padding:16px 20px;display:flex;gap:12px;align-items:flex-start'><div style='font-size:28px'>${t.icon}</div><div><div style='font-weight:800;font-family:Barlow Condensed;font-size:16px;color:#fff'>${t.title}</div><div style='color:#ccc;margin-top:6px'>${t.body}</div></div></div>`).join('')}
+          </div>
+        `;
+      }
+
+      function attachListeners(){
+        document.querySelectorAll('[data-tab]').forEach(btn=>{
+          btn.style.background = btn.dataset.tab === activeTab ? '#a855f7' : 'transparent';
+          btn.style.color = btn.dataset.tab === activeTab ? '#fff' : '#666';
+          btn.onclick = ()=>{ activeTab = btn.dataset.tab; render(); };
+        });
+        document.querySelectorAll('[data-day]').forEach(d=>{ d.onclick = ()=>{ activeDay = Number(d.dataset.day); render(); }; });
+      }
+
+      render();
+    </script>
+  </body>
+</html>
